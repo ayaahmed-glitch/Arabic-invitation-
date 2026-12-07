@@ -318,3 +318,6 @@ html[lang=ar] .tline li:nth-child(even) .tx{text-align:right}
 html[lang=ar] .tline h3{font-size:1.05rem;line-height:1.5}
 html[lang=ar] .when .big{font-family:'Amiri',serif;font-weight:700}
 html[lang=ar] .count b,html[lang=ar] .stepper output{font-family:'Amiri',serif;font-weight:700}
+html[lang=ar] .btn-open{padding:1em 2.4em;word-spacing:.1em}
+html[lang=ar] .btn{padding-inline:1.4em}
+html[lang=ar] .op-date,html[lang=ar] .fdate{word-spacing:.15em;direction:rtl;unicode-bidi:isolate}
