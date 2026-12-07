@@ -80,7 +80,7 @@
   };
   const dateObj = () => { const [y, m, d] = C.event.date.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, 12)); };
   const fmtDate = (o) => dateObj().toLocaleDateString(LOC, Object.assign({ timeZone: 'UTC' }, o));
-  const dotted = () => { const [y, m, d] = C.event.date.split('-'); return num(`${d}.${m}.${y}`); };
+  const dotted = () => { const [y, m, d] = C.event.date.split('-'); return AR ? `\u200F${num(+d)} - ${num(+m)} - ${num(y)}` : `${d}.${m}.${y}`; };
   const fill = (tpl, vars) => esc(tpl).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : ''));
   const personal = () => !!(guest && guest.personalize && C.personalization.enabled);
 
