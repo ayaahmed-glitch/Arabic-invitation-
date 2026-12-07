@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wedding Dashboard · Taher & Aya</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/pinyon-script/latin-400.css">
+<link rel="stylesheet" href="/fonts/cormorant-garamond/latin-600.css">
+<link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+
+<!-- Login -->
+<section id="login" class="login" hidden>
+  <form id="login-form" class="login-card">
+    <div class="login-mono">T&amp;A</div>
+    <h1>Wedding Dashboard</h1>
+    <p class="muted">Private area for Taher &amp; Aya</p>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+    <p class="form-err" id="login-err"></p>
+    <button class="b primary wide" type="submit">Sign in</button>
+  </form>
+</section>
+
+<!-- App -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand"><span class="script">Taher &amp; Aya</span><span class="muted">Dashboard</span></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="overview" class="on">Overview</button>
+      <button role="tab" data-tab="guests">Guests</button>
+      <button role="tab" data-tab="content">Invitation</button>
+      <button role="tab" data-tab="media">Photos &amp; Music</button>
+      <button role="tab" data-tab="settings">Settings</button>
+    </nav>
+    <div class="pub">
+      <span id="draft-state" class="chip"></span>
+      <a class="b ghost" id="btn-preview" href="/en?preview=1" target="_blank" rel="noopener">Preview</a>
+      <a class="b ghost" id="btn-preview-ar" href="/ar?preview=1" target="_blank" rel="noopener" title="Preview the Arabic version">معاينة عربي</a>
+      <button class="b primary" id="btn-publish">Publish</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- OVERVIEW -->
+    <section data-panel="overview">
+      <div class="row-head"><h2>Overview</h2><span class="muted small" id="updated"></span></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="grid2">
+        <div class="panel"><h3>Invitation activity by day <span class="muted small">(Cairo time)</span></h3><div class="chart-box"><canvas id="ch-days"></canvas></div></div>
+        <div class="panel"><h3>RSVP status</h3><div class="chart-box sm"><canvas id="ch-status"></canvas></div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h3>Engagement</h3><div id="engage"></div></div>
+        <div class="panel"><h3>By side</h3><div class="chart-box sm"><canvas id="ch-cat"></canvas></div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h3>Opened, not yet replied</h3><div id="nudge" class="list"></div></div>
+        <div class="panel"><h3>Recent activity</h3><div id="recent" class="list"></div></div>
+      </div>
+      <p class="muted small note">Opens are counted when an invitation page loads in a browser (WhatsApp link previews are not counted). Your own visits while signed in to this dashboard are not counted. A shared link can be opened by anyone it is forwarded to, so an “opened” link shows that the link was opened — not who opened it.</p>
+    </section>
+
+    <!-- GUESTS -->
+    <section data-panel="guests" hidden>
+      <div class="row-head"><h2>Guests</h2>
+        <div class="actions">
+          <button class="b primary" id="btn-add">+ Add guest</button>
+          <button class="b" id="btn-import">Import Excel / CSV</button>
+          <a class="b" href="/api/admin/export?format=xlsx">Export Excel</a>
+          <a class="b" href="/api/admin/export?format=csv">Export CSV</a>
+        </div>
+      </div>
+      <div class="filters">
+        <input type="search" id="q" placeholder="Search name, phone, note or message…">
+        <select id="f-status"><option value="">All statuses</option><option value="accepted">Confirmed</option><option value="declined">Declined</option><option value="opened">Opened, no reply</option><option value="unopened">Not opened</option></select>
+        <select id="f-cat"><option value="">Both sides</option><option value="aya">Aya’s guests</option><option value="taher">Taher’s guests</option><option value="general">General link</option></select>
+        <select id="f-sort"><option value="name">Sort: Name</option><option value="recent">Recently added</option><option value="opened">Last opened</option><option value="rsvp">Latest RSVP</option><option value="seats">Most seats</option><option value="status">Status</option></select>
+      </div>
+      <p class="muted small" id="g-count"></p>
+      <div class="table-wrap"><table class="gt" id="gt">
+        <thead><tr><th></th><th>Guest</th><th>Side</th><th>Seats</th><th>Opened</th><th>RSVP</th><th>Message</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="legend"><span><i class="dot green"></i>Confirmed</span><span><i class="dot red"></i>Declined</span><span><i class="dot amber"></i>Opened, no reply</span><span><i class="dot gray"></i>Not opened</span></div>
+    </section>
+
+    <!-- CONTENT -->
+    <section data-panel="content" hidden>
+      <div class="row-head"><h2>Invitation content</h2><span class="muted small">Changes save as a draft automatically. Use <b>Preview</b> to check them and <b>Publish</b> to make them live — the guest links stay the same.</span></div>
+      <div id="content-form" class="cform"></div>
+    </section>
+
+    <!-- MEDIA -->
+    <section data-panel="media" hidden>
+      <div class="row-head"><h2>Photos &amp; music</h2><span class="muted small">Uploads are added to the draft. Press <b>Publish</b> to show them to guests.</span></div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Background music</h3>
+          <div id="music-box"></div>
+        </div>
+        <div class="panel">
+          <h3>Bride &amp; groom portraits</h3>
+          <p class="muted small">Optional. Shown in arched frames. Without a photo, an elegant initial is shown instead.</p>
+          <div class="portraits" id="portraits"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row-head"><h3>Photo gallery</h3><label class="b primary file">+ Add photos<input type="file" id="up-photos" accept=".jpg,.jpeg,.png,.webp" multiple></label></div>
+        <p class="muted small">JPG, PNG or WebP, up to 15 MB each. The gallery section is hidden automatically until at least one photo is added. Reorder them with the arrows.</p>
+        <div class="photos" id="photos"></div>
+      </div>
+      <div class="panel">
+        <h3>Decorative artwork (optional)</h3>
+        <p class="muted small">The invitation comes with built-in hand-drawn florals. If your florist or designer gives you a transparent PNG of your real bouquet (top-left corner composition), upload it here to use it in every corner instead. You can also set the picture shown in WhatsApp link previews (1200×630 recommended).</p>
+        <div class="portraits" id="decor-box"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section data-panel="settings" hidden>
+      <div class="row-head"><h2>Settings</h2></div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>General invitation link</h3>
+          <p class="muted small">A link without a guest name. Anyone with it can reply (if “Allow replies from the general link” is on in Invitation → RSVP).</p>
+          <div class="copyrow"><input readonly id="general-link"><button class="b" data-copy="#general-link">Copy</button></div>
+          <p class="muted small" style="margin:10px 0 4px">Always in Arabic · دائمًا بالعربية</p>
+          <div class="copyrow"><input readonly id="general-link-ar" dir="ltr"><button class="b" data-copy="#general-link-ar">Copy</button></div>
+          <p class="muted small" style="margin:10px 0 4px">Always in English</p>
+          <div class="copyrow"><input readonly id="general-link-en"><button class="b" data-copy="#general-link-en">Copy</button></div>
+        </div>
+        <div class="panel">
+          <h3>Change password</h3>
+          <form id="pw-form" class="stack">
+            <label>Current password<input type="password" name="current" autocomplete="current-password" required></label>
+            <label>New password (8+ characters)<input type="password" name="next" autocomplete="new-password" minlength="8" required></label>
+            <p class="form-err" id="pw-err"></p>
+            <button class="b primary" type="submit">Update password</button>
+          </form>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Session</h3>
+        <button class="b" id="btn-logout">Sign out</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modals -->
+<dialog id="dlg-guest" class="dlg"><form method="dialog" id="guest-form"></form></dialog>
+<dialog id="dlg-import" class="dlg"><div id="import-body"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="/vendor/chart.js" defer></script>
+<script src="/vendor/xlsx.js" defer></script>
+<script src="/assets/admin.js" defer></script>
+</body>
+</html>

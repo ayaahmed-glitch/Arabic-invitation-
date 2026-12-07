@@ -1,0 +1,28 @@
+{
+  "name": "taher-aya-wedding",
+  "version": "1.0.0",
+  "description": "Taher & Aya — luxury wedding invitation with RSVP, guest management and analytics",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node tests/api.test.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/aref-ruqaa": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/italiana": "^5.3.1",
+    "@fontsource/pinyon-script": "^5.3.1",
+    "chart.js": "^4.6.2",
+    "express": "^4.22.3",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6",
+    "xlsx": "^0.18.5"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "private": true
+}

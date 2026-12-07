@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<meta name="theme-color" content="__THEME__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:image" content="__OGIMAGE__">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="__URL__">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/og.jpg">
+<link rel="preload" href="/fonts/pinyon-script/files/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/pinyon-script/latin-400.css">
+<link rel="stylesheet" href="/fonts/cormorant-garamond/latin-400.css">
+<link rel="stylesheet" href="/fonts/cormorant-garamond/latin-500.css">
+<link rel="stylesheet" href="/fonts/cormorant-garamond/latin-500-italic.css">
+<link rel="stylesheet" href="/fonts/cormorant-garamond/latin-400-italic.css">
+<link rel="stylesheet" href="/fonts/cormorant-garamond/latin-600.css">
+<link rel="stylesheet" href="/fonts/cinzel/latin-400.css">
+<link rel="stylesheet" href="/fonts/cinzel/latin-500.css">
+<link rel="stylesheet" href="/fonts/aref-ruqaa/arabic-400.css">
+<link rel="stylesheet" href="/fonts/aref-ruqaa/arabic-700.css">
+<link rel="stylesheet" href="/fonts/amiri/arabic-400.css">
+<link rel="stylesheet" href="/fonts/amiri/arabic-700.css">
+<link rel="stylesheet" href="/assets/invite.css?v=3">
+</head>
+<body class="locked">
+
+<!-- ======= Cinematic opening ======= -->
+<div id="opening" class="opening" role="dialog" aria-label="Wedding invitation cover">
+  <div class="curtain left"><i class="sheen"></i></div>
+  <div class="curtain right"><i class="sheen"></i></div>
+  <div class="valance" aria-hidden="true"></div>
+  <div class="op-vignette" aria-hidden="true"></div>
+  <div class="op-flora tl"><div class="fl-in"></div></div>
+  <div class="op-flora tr"><div class="fl-in"></div></div>
+  <div class="op-flora bl"><div class="fl-in"></div></div>
+  <div class="op-flora br"><div class="fl-in"></div></div>
+  <div class="op-content">
+    <div class="op-mono"></div>
+    <p class="op-kicker"></p>
+    <h1 class="op-names"><span class="n1"></span><span class="amp">&amp;</span><span class="n2"></span></h1>
+    <p class="op-date"></p>
+    <p class="op-guest"></p>
+    <button type="button" class="btn-open" id="btn-open" disabled><span></span></button>
+  </div>
+</div>
+
+<a id="lang-btn" class="lang-btn" hidden></a>
+
+<div id="preview-banner" class="preview-banner" hidden>Preview of unpublished changes — guests don’t see this yet.</div>
+
+<main id="site" aria-hidden="true"></main>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<button type="button" id="music-btn" class="music-btn" aria-label="Play music" aria-pressed="false" hidden>
+  <svg class="ic-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.5 0 1 .1 1.5.4V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5c.5 0 1 .1 1.5.4V7.2L9 8.9z" fill="currentColor"/></svg>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+<audio id="bgm" preload="none" playsinline></audio>
+<noscript><p style="text-align:center;padding:3rem;font-family:Georgia,serif">Please enable JavaScript to open your invitation.</p></noscript>
+
+<script src="/assets/floral.js?v=2" defer></script>
+<script src="/assets/invite.js?v=3" defer></script>
+</body>
+</html>
